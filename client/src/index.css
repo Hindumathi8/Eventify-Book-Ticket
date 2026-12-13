@@ -1,0 +1,22 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { color-scheme: dark; }
+body { @apply bg-ink text-slate-200 font-sans antialiased; background-image: radial-gradient(900px 500px at 85% -10%, rgba(124,58,237,.28), transparent 60%), radial-gradient(700px 500px at -10% 20%, rgba(56,189,248,.14), transparent 60%); background-attachment: fixed; }
+h1,h2,h3,h4 { @apply font-display text-white; }
+:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+@layer components {
+  .glass { @apply bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_10px_40px_-12px_rgba(0,0,0,.6)]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn text-white bg-gradient-to-r from-violet-600 to-sky-500 hover:brightness-110 shadow-lg shadow-violet-900/40; }
+  .btn-ghost { @apply btn border border-white/15 text-slate-200 hover:bg-white/10; }
+  .btn-danger { @apply btn bg-rose-600/90 text-white hover:bg-rose-500; }
+  .input { @apply w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-violet-400 focus:outline-none; }
+  .label { @apply block text-xs font-medium text-slate-400 mb-1.5; }
+  .chip { @apply rounded-full border border-white/10 px-4 py-1.5 text-sm text-slate-300 hover:bg-white/10 transition; }
+  .chip-on { @apply bg-violet-600 border-violet-500 text-white; }
+  th { @apply text-left text-xs font-medium text-slate-400 px-3 py-2.5; }
+  td { @apply px-3 py-3 text-sm border-t border-white/5; }
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; @apply bg-white/5 rounded-xl; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); animation: shimmer 1.4s infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
